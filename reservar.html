@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitar turno - Reservas Tenis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="main-container">
+    <h2>Solicitar turno</h2>
+
+    <form>
+        <label for="cancha">Cancha</label>
+        <select id="cancha">
+            <option value="Cancha 1">Cancha 1</option>
+            <option value="Cancha 2">Cancha 2</option>
+            <option value="Cancha 3">Cancha 3</option>
+        </select>
+
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date">
+
+        <label for="hora">Hora</label>
+        <input id="hora" type="time">
+
+        <button type="button" class="btn btn-block" onclick="reservar()">
+            Reservar turno
+        </button>
+    </form>
+
+    <!-- MENSAJES -->
+    <div id="msg2dias" class="message message-error" style="display:none;">
+        Debe reservar con mínimo 2 días de anticipación.
+    </div>
+
+    <div id="msgOcupado" class="message message-error" style="display:none;">
+        Cancha ocupada, por favor seleccione otro día y horario.
+    </div>
+
+    <div id="msgExito" class="message message-info" style="display:none;">
+        Su turno ha sido registrado con éxito. (Demo)
+    </div>
+
+    <div style="margin-top: 15px;">
+        <a href="panel.html" class="btn">Volver al panel</a>
+    </div>
+</div>
+
+<!-- SCRIPT FUNCIONAL -->
+<script>
+function reservar() {
+    const cancha = document.getElementById("cancha").value;
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora").value;
+
+    const msg2dias = document.getElementById("msg2dias");
+    const msgOcupado = document.getElementById("msgOcupado");
+    const msgExito = document.getElementById("msgExito");
+
+    // Ocultar mensajes
+    msg2dias.style.display = "none";
+    msgOcupado.style.display = "none";
+    msgExito.style.display = "none";
+
+    // Validar campos vacíos
+    if (!fecha || !hora) {
+        alert("Complete fecha y hora.");
+        return;
+    }
+
+    // Validación de anticipación mínima de 2 días
+    const hoy = new Date();
+    hoy.setHours(0,0,0,0);
+
+    const fechaTurno = new Date(fecha);
+    fechaTurno.setHours(0,0,0,0);
+
+    const difDias = (fechaTurno - hoy) / (1000 * 60 * 60 * 24);
+
+    if (difDias < 2) {
+        msg2dias.style.display = "block";
+        return;
+    }
+
+    // Simulación de cancha ocupada (ejemplo):
+    // Cancha 1 a las 08:00 está ocupada siempre
+    if (cancha === "Cancha 1" && hora === "08:00") {
+        msgOcupado.style.display = "block";
+        return;
+    }
+
+    // Si todo está bien → Turno registrado
+    msgExito.style.display = "block";
+}
+</script>
+
+</body>
+</html>

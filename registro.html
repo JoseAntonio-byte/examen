@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Reservas Tenis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="main-container">
+    <h2>Registro</h2>
+
+    <form id="formRegistro">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" type="text" placeholder="Nombre">
+
+        <label for="apellido">Apellido</label>
+        <input id="apellido" type="text" placeholder="Apellido">
+
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" placeholder="ejemplo@correo.com">
+
+        <label for="edad">Edad</label>
+        <input id="edad" type="number" placeholder="Edad">
+
+        <button type="button" class="btn btn-block" onclick="registrarDemo()">
+            Registrarme
+        </button>
+    </form>
+
+    <div id="msgEdad" class="message message-error" style="display:none;">
+        Debe ser mayor o igual a 18 años.
+    </div>
+    <div id="msgOk" class="message message-info" style="display:none;">
+        Registro de prueba exitoso. (En un sistema real se enviaría la contraseña al correo).
+    </div>
+
+    <div style="margin-top: 15px;">
+        <a href="index.html" class="btn">Volver al inicio</a>
+    </div>
+</div>
+
+<script>
+function registrarDemo() {
+    const edad = parseInt(document.getElementById("edad").value, 10);
+    const msgEdad = document.getElementById("msgEdad");
+    const msgOk = document.getElementById("msgOk");
+
+    msgEdad.style.display = "none";
+    msgOk.style.display = "none";
+
+    if (isNaN(edad) || edad < 18) {
+        msgEdad.style.display = "block";
+        return;
+    }
+
+    // Solo demo: mostrar mensaje
+    msgOk.style.display = "block";
+}
+</script>
+</body>
+</html>

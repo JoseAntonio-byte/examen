@@ -1,0 +1,117 @@
+/* styles.css */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f2f2;
+}
+
+.main-container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #ffffff;
+    border: 1px solid #ccc;
+    padding: 25px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.logo-box {
+    width: 120px;
+    height: 80px;
+    border: 1px solid #000;
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: 1px solid #777;
+    background: #e0e0e0;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+    display: inline-block;
+}
+
+.btn-block {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.btn:hover {
+    background: #d0d0d0;
+}
+
+form {
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 7px;
+    margin-bottom: 12px;
+    border: 1px solid #999;
+}
+
+.message {
+    font-size: 12px;
+    margin-top: 8px;
+    text-align: left;
+}
+
+.message-error {
+    color: #b00000;
+}
+
+.message-info {
+    color: #000;
+}
+
+.table-wrapper {
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #000;
+    padding: 6px;
+    font-size: 14px;
+    text-align: center;
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis turnos - Reservas Tenis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="main-container">
+    <h2>Mis turnos</h2>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Cancha</th>
+            </tr>
+            </thead>
+            <tbody id="tablaTurnos">
+            <!-- Se rellena por JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 15px;">
+        <a href="panel.html" class="btn">Volver al panel</a>
+    </div>
+</div>
+
+<script>
+// Datos falsos de ejemplo
+const turnosPrueba = [
+    { fecha: "2024-06-10", hora: "08:00", cancha: "Cancha 1" },
+    { fecha: "2024-06-12", hora: "10:00", cancha: "Cancha 2" },
+    { fecha: "2024-06-15", hora: "16:00", cancha: "Cancha 3" }
+];
+
+const tabla = document.getElementById("tablaTurnos");
+
+turnosPrueba.forEach(t => {
+    tabla.innerHTML += `
+        <tr>
+            <td>${t.fecha}</td>
+            <td>${t.hora}</td>
+            <td>${t.cancha}</td>
+        </tr>
+    `;
+});
+</script>
+</body>
+</html>

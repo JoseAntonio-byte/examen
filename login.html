@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión - Reservas Tenis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="main-container">
+    <h2>Iniciar sesión</h2>
+
+    <form>
+        <label for="correo">Correo electrónico</label>
+        <input id="correo" type="email" placeholder="juan@example.com">
+
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" placeholder="123456">
+
+        <button type="button" class="btn btn-block" onclick="login()">
+            Ingresar
+        </button>
+    </form>
+
+    <div id="msgError" class="message message-error" style="display:none;"></div>
+    <div id="msgBloqueo" class="message message-error" style="display:none;">
+        Su cuenta ha sido bloqueada.
+    </div>
+
+    <div style="margin-top: 15px;">
+        <a href="index.html" class="btn">Volver al inicio</a>
+    </div>
+</div>
+
+<script>
+const usuarioPrueba = {
+    email: "juan@example.com",
+    password: "123456",
+    intentos: 0,
+    bloqueado: false
+};
+
+function login() {
+    const correo = document.getElementById("correo").value;
+    const pass = document.getElementById("password").value;
+
+    const msgError = document.getElementById("msgError");
+    const msgBloqueo = document.getElementById("msgBloqueo");
+
+    msgError.style.display = "none";
+    msgBloqueo.style.display = "none";
+
+    if (usuarioPrueba.bloqueado) {
+        msgBloqueo.style.display = "block";
+        return;
+    }
+
+    if (correo === usuarioPrueba.email && pass === usuarioPrueba.password) {
+        usuarioPrueba.intentos = 0;
+        // En demo, simplemente vamos al panel
+        window.location.href = "panel.html";
+    } else {
+        usuarioPrueba.intentos++;
+        msgError.innerText = `Contraseña incorrecta. Intentos: ${usuarioPrueba.intentos} de 3`;
+        msgError.style.display = "block";
+
+        if (usuarioPrueba.intentos >= 3) {
+            usuarioPrueba.bloqueado = true;
+            msgBloqueo.style.display = "block";
+        }
+    }
+}
+</script>
+</body>
+</html>
